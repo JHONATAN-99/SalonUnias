@@ -1,34 +1,24 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import { ServiceCard } from './features/services/ServiceCard'
 
 function App() {
-  const [count, setCount] = useState(0)
+  // Estos son los datos que tú como Admin controlarás después
+  const [services] = useState([
+    { id: 1, name: "Corte de Cabello", price: 25, duration: 45 },
+    { id: 2, name: "Manicura", price: 15, duration: 30 },
+    { id: 3, name: "Tinte de Barba", price: 20, duration: 40 }
+  ]);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div style={{ padding: '20px', textAlign: 'center' }}>
+      <h1>✨ Salón de Belleza ✨</h1>
+      <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap' }}>
+        {services.map(service => (
+          <ServiceCard key={service.id} service={service} />
+        ))}
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    </div>
   )
 }
 
